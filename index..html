@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Frequência - 6º Ano</title>
+</head>
+
+<body style="font-family:Arial;text-align:center;padding:30px;">
+
+<h2>Frequência - 6º Ano</h2>
+
+<label>Selecione o Nome:</label><br><br>
+
+<select id="nome">
+<option value="">-- Escolher --</option>
+<option>Abigail Alves Santos</option>
+<option>Ana Beatriz Roqueta Gomes Lima</option>
+<option>Emanuel Moraes Guimarães</option>
+<option>Luna Sarah Gomes Matias</option>
+<option>Maitê Melo Mendes</option>
+<option>Matheus Ipiranga Rodrigues</option>
+<option>Bianca Pojo Figueiredo</option>
+<option>Pedro Samuel Sarmento Franco</option>
+<option>Téo Oliveira de Medeiros</option>
+<option>Haroldo Chaves Júnior</option>
+<option>Ana Júlia Alves Galvão</option>
+<option>Sofia Cunha Sousa</option>
+<option>Ana Kamilly Soares Souza</option>
+<option>Luciano Matheus da Silva Oliveira</option>
+<option>Débora Bueno Rocha</option>
+<option>Anna Valentina Carneiro Sousa</option>
+<option>Paulo Eduardo Guimarães de Moraes</option>
+<option>Arthur Henrique Martins Reis</option>
+<option>Rebeca Oliveira Pereira</option>
+<option>Isaac de Oliveira Furtado</option>
+<option>Ana Luiza Medeiros dos Santos</option>
+<option>Juan Favacho Costa</option>
+<option>Ada do Nascimento de Carvalho</option>
+<option>Pedro Rivan Linhares Campos de Carvalho</option>
+<option>Helena Raposo Gonçalez</option>
+<option>Esther Raposo Gonçalez</option>
+<option>Lais Freitas Canavieira</option>
+</select>
+
+<br><br>
+
+<button onclick="registrar('ENTRADA')">Entrada</button>
+<button onclick="registrar('SAÍDA')">Saída</button>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbw36B_yu2vo1anghI_MnMF-jXT1odYr-ODr5zCxQUDr3I6_XKuews_nwAy-iGRWMMC6uA/exec";
+
+function registrar(tipo){
+  const aluno = document.getElementById("nome").value;
+
+  if(aluno===""){
+    alert("Selecione um nome.");
+    return;
+  }
+
+  fetch(API_URL,{
+    method:"POST",
+    body:JSON.stringify({
+      nome: aluno,
+      tipo: tipo,
+      data: new Date().toLocaleDateString(),
+      hora: new Date().toLocaleTimeString()
+    })
+  }).then(()=>{
+    alert("Registro realizado com sucesso!");
+  });
+}
+</script>
+
+</body>
+</html>
